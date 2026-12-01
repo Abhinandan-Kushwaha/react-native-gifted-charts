@@ -43,6 +43,7 @@ import {
   pointsWithPaddedRepititions,
   lineDataItemNullSafe,
   Linecap,
+  yAxisSides,
 } from 'gifted-charts-core';
 import BarAndLineChartsWrapper from '../Components/BarAndLineChartsWrapper';
 import {StripAndLabel} from '../Components/common/StripAndLabel';
@@ -2024,7 +2025,14 @@ export const LineChart = (props: LineChartPropsType) => {
           }
           let x = evt.nativeEvent.locationX;
           let px = evt.nativeEvent.pageX;
-          if (yAxisLabelWidth != -1 && x == px) return; // if locationX and pageX are equal, it means pointer has gone out of the chart, but this is not the case when yAxisLabelWidth is -1
+          // Equal coordinates indicate an out-of-chart move only when the chart
+          // has a left-side y-axis inset. Without one, local and page x match.
+          if (
+            props.yAxisSide !== yAxisSides.RIGHT &&
+            yAxisLabelWidth > 0 &&
+            x === px
+          )
+            return;
           if (
             !activatePointersOnLongPress &&
             x > (props.width || Dimensions.get('window').width)
