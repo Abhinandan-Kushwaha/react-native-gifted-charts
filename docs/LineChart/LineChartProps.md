@@ -209,6 +209,18 @@ When you are using the `dataPointLabelComponent`, make sure to provide the `data
 
 ---
 
+
+### Virtualisation related props (Beta)
+
+| Prop                          | Type     | Description                                                                                                        | Default value |
+| ----------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------ | ------------- |
+| virtualisationEnabled         | boolean  | Enable virtualisation of the chart data points                                                                     | true          |
+| minSizeToEnableVirtualisation | number   | Minimum size of the chart to enable virtualisation of the data points                                              | 600           |
+| batchSize                     | number   | Number of data points to be rendered at a time (batch size)                                                        | 100           |
+| retainPrevCount               | number   | Number of items retained from the previous batch when a new batch is rendered due to scrolling towards end (right) | 80            |
+| retainNextCount               | number   | Number of items retained from the next batch when a new batch is rendered due to scrolling towards start (left)    | 90            |
+| onEndReachedThreshold         | number   | Distance from the right edge of the rendered batch at which the next batch should be loaded and rendered           | 600           |
+
 ### Pagination related props
 
 | Prop             | Type     | Description                                                         | Default value |
