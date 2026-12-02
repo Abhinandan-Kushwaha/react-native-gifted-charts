@@ -221,6 +221,10 @@ When you are using the `dataPointLabelComponent`, make sure to provide the `data
 | retainNextCount               | number   | Number of items retained from the next batch when a new batch is rendered due to scrolling towards start (left)    | 90            |
 | onEndReachedThreshold         | number   | Distance from the right edge of the rendered batch at which the next batch should be loaded and rendered           | 600           |
 
+With virtualisation enabled, we can render charts with millions of data points. This feature is currently available only on GitHub and open to feedback-
+https://github.com/Abhinandan-Kushwaha/react-native-gifted-charts/releases/tag/Virtualisation_Beta <br />
+The changes are committed in a branch named `virtualisation`. 
+
 ### Pagination related props
 
 | Prop             | Type     | Description                                                         | Default value |
