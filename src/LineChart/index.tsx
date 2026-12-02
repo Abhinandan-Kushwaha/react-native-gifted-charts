@@ -47,11 +47,23 @@ import {
 import BarAndLineChartsWrapper from '../Components/BarAndLineChartsWrapper';
 import {StripAndLabel} from '../Components/common/StripAndLabel';
 import {Pointer} from '../Components/common/Pointer';
+import { LineChartNew } from './LineChartNew';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 const AnimatedRect = Animated.createAnimatedComponent(Rect);
 
 export const LineChart = (props: LineChartPropsType) => {
+  const{virtualisationEnabled, minSizeToEnableVirtualisation, maxDataLength} = useLineChart({
+    ...props,
+    parentWidth: props.parentWidth ?? screenWidth,
+  })
+  if(virtualisationEnabled && maxDataLength >= minSizeToEnableVirtualisation) {
+    return <LineChartNew {...props} />
+  }
+  return <LineChartOld {...props} />
+}
+
+export const LineChartOld = (props: LineChartPropsType) => {
   const scrollRef = props.scrollRef ?? useRef(null);
   const opacityValue = useMemo(() => new Animated.Value(0), []);
   // const heightValue = useMemo(() => new Animated.Value(0), []);

@@ -113,7 +113,7 @@ export const renderHorizSections = (props: horizSectionPropTypes) => {
           {
             borderColor: yAxisColor,
             backgroundColor: sectionColors?.[invertedIndex] ?? backgroundColor,
-            width: (props.width || chartWiseTotalWidth) + endSpacing,
+            width: (props.width || chartWiseTotalWidth),
           },
           !index ? {height: stepHeight / 2, marginTop: stepHeight / 2} : null,
           yAxisSide === yAxisSides.RIGHT
@@ -127,7 +127,7 @@ export const renderHorizSections = (props: horizSectionPropTypes) => {
               color: xAxisColor,
               width:
                 xAxisLength ||
-                (props.width || chartWiseTotalWidth) + endSpacing,
+                (props.width || chartWiseTotalWidth) ,
               dashWidth: dashWidth,
               dashGap: dashGap,
               type: xAxisType,
@@ -142,7 +142,7 @@ export const renderHorizSections = (props: horizSectionPropTypes) => {
               width:
                 rulesConfigArrayLocal?.rulesLength ??
                 rulesLength ??
-                (props.width || chartWiseTotalWidth) + endSpacing,
+                (props.width || chartWiseTotalWidth) ,
               dashWidth: rulesConfigArrayLocal?.dashWidth ?? dashWidth,
               dashGap: rulesConfigArrayLocal?.dashGap ?? dashGap,
               type: rulesConfigArrayLocal?.rulesType ?? rulesType,
@@ -205,7 +205,7 @@ export const renderHorizSections = (props: horizSectionPropTypes) => {
               ? (secondaryXAxis.thickness ?? xAxisThickness)
               : 0,
             backgroundColor: backgroundColor,
-            width: (props.width || chartWiseTotalWidth) + endSpacing,
+            width: (props.width || chartWiseTotalWidth),
           },
           yAxisSide === yAxisSides.RIGHT
             ? {borderRightWidth: yAxisThickness}
@@ -429,7 +429,7 @@ export const renderHorizSections = (props: horizSectionPropTypes) => {
                 color: rulesColor,
                 width:
                   rulesLength ||
-                  (props.width || chartWiseTotalWidth) + endSpacing,
+                  (props.width || chartWiseTotalWidth),
                 dashWidth: dashWidth,
                 dashGap: dashGap,
                 type: rulesType,

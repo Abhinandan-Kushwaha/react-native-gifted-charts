@@ -11,6 +11,7 @@ export const Pointer = (props: any) => {
     pointerItemLocal,
     pointerColorLocal,
     pointerIndex,
+    pointerShiftX
   } = props;
   if (isNaN(pointerYLocal) || typeof pointerYLocal !== 'number') return null;
 
@@ -18,7 +19,7 @@ export const Pointer = (props: any) => {
     <View
       style={{
         position: 'absolute',
-        left: pointerX + 1 + (pointerX.pointerShiftX || 0),
+        left: pointerX + 1 + (pointerShiftX || 0),
         top: pointerYLocal - 4,
       }}>
       {pointerComponent ? (

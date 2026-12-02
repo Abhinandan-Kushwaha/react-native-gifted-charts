@@ -1,3 +1,29 @@
+
+## 🎉 Virtualisation (Beta)
+
+Added virtualisation to Line and Area charts. With virtualisation enabled, we will be able to render charts with millions of data points. <br/>
+This is a special (Beta) release available only on Github. Post community feedback, it will be released on npm. <br />
+The feature can be tested by downloading the zip files from [releases page on Github](https://github.com/Abhinandan-Kushwaha/react-native-gifted-charts/releases) <br />
+
+#### [Virtualisation related props](https://github.com/Abhinandan-Kushwaha/react-native-gifted-charts/blob/master/docs/LineChart/LineChartProps.md#virtualisation-related-props-beta)
+
+| Prop                          | Type     | Description                                                                                                        | Default value |
+| ----------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------ | ------------- |
+| virtualisationEnabled         | boolean  | Enable virtualisation of the chart data points                                                                     | true          |
+| minSizeToEnableVirtualisation | number   | Minimum size of the chart to enable virtualisation of the data points                                              | 600           |
+| batchSize                     | number   | Number of data points to be rendered at a time (batch size)                                                        | 100           |
+| retainPrevCount               | number   | Number of items retained from the previous batch when a new batch is rendered due to scrolling towards end (right) | 80            |
+| retainNextCount               | number   | Number of items retained from the next batch when a new batch is rendered due to scrolling towards start (left)    | 90            |
+| onEndReachedThreshold         | number   | Distance from the right edge of the rendered batch at which the next batch should be loaded and rendered           | 600           |
+
+
+---
+
+---
+
+---
+
+
 ### 🎉 1.4.83
 
 Minor patch for a bug in pointerStripHeight.
