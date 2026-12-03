@@ -1,6 +1,7 @@
 import React, {Profiler} from 'react';
 import renderer, {act} from 'react-test-renderer';
 import {View} from 'react-native';
+import {yAxisSides} from 'gifted-charts-core';
 import {LineChart} from '../src/LineChart';
 
 // Pointer drags fire a responder move event for every touch sample. The pointer
@@ -12,9 +13,9 @@ const N = 100;
 const SPACING = 4;
 const series = (k: number) =>
   Array.from({length: N}, (_, i) => ({value: 50 + 40 * Math.sin(i / 7 + k)}));
-const ev = (x: number, t: number) => ({
+const ev = (x: number, t: number, pageX = x + 1000) => ({
   timeStamp: t,
-  nativeEvent: {locationX: x, pageX: x + 1000},
+  nativeEvent: {locationX: x, pageX},
 });
 
 type Labels = {items: any[]; index: number}[];
@@ -109,6 +110,33 @@ describe.each([
     expect(fine.last.index).toBe(39);
     expect(fine.last.items[0].value).toBeCloseTo(series(0)[39].value);
     expect(fine.last.items[1].value).toBeCloseTo(series(1)[39].value);
+  });
+
+  it.each([
+    ['a zero-width y-axis', {yAxisLabelWidth: 0}],
+    ['a right-side y-axis', {yAxisSide: yAxisSides.RIGHT}],
+  ])('moves the pointer when %s reports equal local and page x', (_name, axisProps) => {
+    const c = renderChart({...props, ...axisProps});
+    act(() => c.responder.props.onResponderGrant(ev(2, 0, 2)));
+    c.labels.length = 0;
+
+    act(() => c.responder.props.onResponderMove(ev(40, 1, 40)));
+
+    expect(c.labels.at(-1)?.index).toBe(10);
+    act(() => c.tree.unmount());
+  });
+
+  it('keeps ignoring equal coordinates across a positive-width left y-axis inset', () => {
+    const onResponderMove = jest.fn();
+    const c = renderChart({
+      ...props,
+      pointerConfig: {onResponderMove},
+    });
+    act(() => c.responder.props.onResponderGrant(ev(2, 0, 2)));
+    act(() => c.responder.props.onResponderMove(ev(40, 1, 40)));
+
+    expect(onResponderMove).not.toHaveBeenCalled();
+    act(() => c.tree.unmount());
   });
 
   it('shows the pointer again when the same point is touched after release', () => {
