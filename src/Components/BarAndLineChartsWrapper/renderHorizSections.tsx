@@ -192,6 +192,7 @@ export const renderHorizSections = (props: horizSectionPropTypes) => {
             width: yAxisSide === yAxisSides.RIGHT ? 0 : yAxisLabelWidth,
           },
           yAxisLabelContainerStyle,
+          yAxisSide === yAxisSides.RIGHT && {width: 0},
         ]}
       />
       <View
@@ -580,6 +581,7 @@ export const renderHorizSections = (props: horizSectionPropTypes) => {
                                 : yAxisLabelWidth,
                           },
                           yAxisLabelContainerStyle,
+                          yAxisSide === yAxisSides.RIGHT && {width: 0},
                         ]}
                       />
                       {renderAxesAndRules(index)}
